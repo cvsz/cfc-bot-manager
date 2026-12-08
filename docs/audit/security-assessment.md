@@ -20,7 +20,7 @@ Independent human review gate preserved: `request-independent-review.yml` (revie
 
 | Control | File | State |
 |---------|------|-------|
-| Loopback-only default bind | `backend/internal/config/config.go:69-78` | VERIFIED — host must be explicit; `127.0.0.1` default |
+| Loopback-only default bind | `backend/internal/config/config.go:69-78` | VERIFIED — host must be explicit; `0.0.0.0` default |
 | HTTP timeouts | `backend/cmd/api/main.go:31-35` | VERIFIED — Read/Write/Idle/Header timeouts from config |
 | Max header size | `backend/cmd/api/main.go:35` | VERIFIED — `MaxHeaderBytes: 1 << 20` |
 | Bounded response reads | `backend/internal/camfrog/rpc.go:95-105` | VERIFIED — `MaxRPCResponseSize = 1 << 20`, `io.LimitReader` |

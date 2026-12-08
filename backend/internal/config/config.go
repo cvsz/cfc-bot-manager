@@ -22,7 +22,7 @@ type Config struct {
 func Load() (Config, error) {
 	cfg := Config{
 		Environment: "development",
-		HTTPAddr:    "127.0.0.1:8080",
+		HTTPAddr:    "0.0.0.0:8080",
 		ReadHeader:  5 * time.Second,
 		Read:        15 * time.Second,
 		Write:       15 * time.Second,
@@ -71,7 +71,7 @@ func (c Config) Validate() error {
 		return fmt.Errorf("HTTP_ADDR must be host:port: %w", err)
 	}
 	if host == "" {
-		return fmt.Errorf("HTTP_ADDR host must be explicit; use 127.0.0.1 for local-only binding")
+		return fmt.Errorf("HTTP_ADDR host must be explicit; use 0.0.0.0 for all interfaces")
 	}
 	if strings.ContainsAny(host, " \t\r\n") {
 		return fmt.Errorf("HTTP_ADDR host contains whitespace")

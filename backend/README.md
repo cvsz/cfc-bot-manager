@@ -14,7 +14,7 @@ cd backend
 go run ./cmd/api
 ```
 
-The default listener is `127.0.0.1:8080`. Override it explicitly with `HTTP_ADDR` when a different bind address is required.
+The default listener is `0.0.0.0:8080`. Override it explicitly with `HTTP_ADDR` when a different bind address is required.
 
 ## Endpoints
 
